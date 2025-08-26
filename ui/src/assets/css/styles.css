@@ -1,6 +1,12 @@
 body {
   height: 100vh;
 }
+
+.box {
+  padding: 10px 0px;
+  border-bottom: 1px solid #ccc;
+}
+
 .wrapper {
   background: #f2f4f7;
   height: 100vh;

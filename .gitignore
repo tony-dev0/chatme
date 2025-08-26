@@ -11,7 +11,7 @@ trash
 
 *.txt
 
-.vscode
 
 *.env
 
+config.bat

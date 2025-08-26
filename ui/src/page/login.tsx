@@ -1,16 +1,21 @@
 // import "bootstrap/dist/css/bootstrap.min.css";
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import logo from "../assets/logo128.png";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import axios from "axios";
 import { toast } from "react-hot-toast";
+import { Modal } from "react-bootstrap";
 
 const Login = () => {
   const navigate = useNavigate();
   const email = useRef<HTMLInputElement>(null);
   const password = useRef<HTMLInputElement>(null);
   const { isFetching, dispatch } = useContext(AuthContext);
+  const [show, setShow] = useState(false);
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
+
   useEffect(() => {
     if (window.innerWidth < 1024) {
       toast("use pc for better experience");
@@ -39,6 +44,14 @@ const Login = () => {
 
   return (
     <div className="wrapper">
+      <div className="d-flex w-100 justify-content-center">
+        <button
+          className="btn btn-success rounded-top-0 rounded-bottom-5 opacity-50 px-4"
+          onClick={handleShow}
+        >
+          Click to get login details
+        </button>
+      </div>
       <div className="mcontent d-lg-none d-block w-100">
         <div className="d-flex justify-content-center align-items-center">
           <img src={logo} alt="" width={48} height={40} />
@@ -90,6 +103,28 @@ const Login = () => {
           </form>
         </div>
       </div>
+      <Modal show={show} onHide={handleClose}>
+        <Modal.Header closeButton>
+          <Modal.Title>Login info</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <div className="box">
+            <p>email: marcson@gmail.com</p>
+            <p>password: 123123</p>
+            <p>friends: 6</p>
+          </div>
+          <div className="box">
+            <p>email: georgepeter@gmail.com</p>
+            <p>password: 123123</p>
+            <p>friends: 1</p>
+          </div>
+          <div className="box">
+            <p>email: jenny120@gmail.com</p>
+            <p>password: 123123</p>
+            <p>friends: 2</p>
+          </div>
+        </Modal.Body>
+      </Modal>
     </div>
   );
 };
